@@ -1,4 +1,4 @@
-const CACHE='gaesseulmo-blog-on-chatgpt-v3.5';const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='gaesseulmo-blog-on-chatgpt-v3.6';const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('gaesseulmo-blog-on-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 function inboxWrite(value){return new Promise((resolve,reject)=>{const r=indexedDB.open('gbo-share-inbox',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('shares'))r.result.createObjectStore('shares',{keyPath:'id'})};r.onerror=()=>reject(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('shares','readwrite');t.objectStore('shares').put(value);t.oncomplete=()=>{d.close();resolve()};t.onerror=()=>{d.close();reject(t.error)};t.onabort=()=>{d.close();reject(t.error)}}})}
