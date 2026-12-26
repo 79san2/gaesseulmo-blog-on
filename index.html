@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172d45"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>개쓸모 블로그 ON V3.9</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172d45"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>개쓸모 블로그 ON V3.9.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#172d45;font:16px/1.55 system-ui,sans-serif}header{background:#172d45;color:white;padding:16px}header>div{max-width:720px;margin:auto;display:flex;align-items:center;gap:12px}header img{width:46px}h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 8px}p{margin:5px 0 12px}.muted,small{color:#526477;font-size:13px}header small{color:#dce5ed}main{max-width:720px;margin:auto;padding:14px}.card{background:white;border:1px solid #dfe6ee;border-radius:16px;padding:16px;margin-bottom:12px}.line{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.line input{flex:1;min-width:100px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,label.file{font:inherit;font-size:14px;font-weight:650;background:#f5f7fa;color:#172d45;border:1px solid #cdd8e2;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}button.primary{background:#172d45;color:white;border-color:#172d45}button.selected{background:#ffd451;border-color:#e0b92a}button.wide{width:100%;margin-top:8px}button:disabled{opacity:.5}label:not(.file){display:block;font-size:14px;font-weight:650;margin:12px 0 5px}input,textarea,select{width:100%;font:inherit;background:#fcfdff;color:#172d45;border:1px solid #cdd8e2;border-radius:10px;padding:10px;display:block;margin-top:5px}textarea{resize:vertical}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}.notice{background:#fff5d4;border:1px solid #eaddaa;padding:10px;border-radius:10px;font-size:13px;margin:8px 0}.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.image{background:#eef2f6;border-radius:9px;padding:7px;min-width:0}.image img,.placeholder{width:100%;aspect-ratio:1;object-fit:contain;background:#dfe6ee;border-radius:6px}.placeholder{display:grid;place-items:center;font-size:12px}.image label,.image button{width:100%;display:block;font-size:12px;text-align:center;padding:7px;margin-top:6px}.check{display:flex!important;align-items:flex-start;gap:9px;font-weight:400!important}.check input{width:20px;height:20px;flex-shrink:0;margin:1px 0}.record{border-bottom:1px solid #e0e6ed;padding:12px 0;overflow-wrap:anywhere}.record strong{display:block}.record .line{margin-top:6px}footer{text-align:center;padding:10px;color:#526477;font-size:12px}[hidden]{display:none!important}ol{padding-left:22px}li{padding:3px 0}#install{margin-left:auto;background:#ffd451}a{color:#21578a}.mini{padding:10px;background:#f5f7fa;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}.mini p{margin:4px 0}.pill{font-size:12px;color:#526477}.file{display:inline-block;text-align:center}.line label.file{flex:1}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}#duplicates{white-space:pre-wrap}#divResults{max-height:350px;overflow:auto}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #246cb1;outline-offset:2px}.article-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;border-radius:8px;padding:10px;margin:8px 0;max-height:360px;overflow:auto}.record .images{margin:10px 0}.record details{margin:10px 0}.record .image button{min-height:44px;padding:6px 3px}.record .image img{aspect-ratio:4/3;object-fit:contain}
 </style><style>.qa{padding:12px 14px;margin:12px 0;background:#f3f8fa;border-radius:12px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}.qa summary{font-weight:750;cursor:pointer}.qa p{white-space:pre-line;color:#40566b;margin:8px 0}.qa h4{margin:14px 0 4px}.qa .ok{color:#116553}.qa .warn{color:#944810}#ownRow input{width:auto}</style></head><body>
-<header><div><img src="icon.svg" alt=""><section><h1>개쓸모 블로그 ON V3.9</h1><small>쓸데없이 쓸모있네</small></section><button id="install" hidden>설치하기</button></div></header>
+<header><div><img src="icon.svg" alt=""><section><h1>개쓸모 블로그 ON V3.9.1</h1><small>쓸데없이 쓸모있네</small></section><button id="install" hidden>설치하기</button></div></header>
 <main><div class="notice">주제 입력 · 앱에서 제작 결과 받기 · 작성글 복사 · 사진별 JPG 받기</div>
 <div class="tabs"><button id="archiveTab" class="selected">작성글·사진 <span id="count">0</span></button><button id="makeTab">글 추가 제작</button></div>
 <section id="make" hidden><div class="card"><h2>오전 6시 정기 작성</h2><p class="muted">기존 요일별 자동 작성 규칙을 그대로 유지합니다. ChatGPT에서 작성된 정기 원고를 확인한 뒤 이곳에 등록하세요.</p><button id="openChat" class="wide primary">ChatGPT 정기 원고 확인</button><button id="regular" class="wide">정기 원고 등록</button></div>
@@ -314,15 +314,20 @@ async function syncDaily(force=false){
  const seen=new Set(JSON.parse(localStorage.getItem('dailyReceived')||'[]'))
  const ids=[...new Set(list.filter(x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)))].slice(0,14)
  let count=0
+ const kst=new Date(Date.now()+9*3600000),today=kst.toISOString().slice(0,10)
+ const delayed=kst.getUTCHours()>=6&&!ids.includes(today)
+ const failures=[]
  for(const id of ids.slice().reverse()){
+ try{
  if(seen.has(id))continue
  status.textContent=id+' 원고와 사진 받는 중…'
  const j={daily:true,id,topic:'정기 원고 '+id}
  await receive(j)
  if(!j.done||!j.state.startsWith('수신 완료'))throw Error('원고 등록 대기')
  seen.add(id);localStorage.setItem('dailyReceived',JSON.stringify([...seen].slice(-60)));count++
+ }catch(e){failures.push(id+' 수신 실패 · '+e.message)}
  }
- status.textContent=(count?'새 원고 '+count+'건 수신':ids.length?'최근 발행 '+ids[0]:'첫 정기 원고 등록 대기')+' · '+new Date().toLocaleTimeString('ko-KR')+' 확인'
+ status.textContent=(failures.length?failures.join(' / ')+' · 5분 후 재시도 · ':'')+(delayed?'오늘 원고 미도착 · 제작 또는 전송 대기 · ':'')+(count?'새 원고 '+count+'건 수신':ids.length?'최근 발행 '+ids[0]:'첫 정기 원고 등록 대기')+' · '+new Date().toLocaleTimeString('ko-KR')+' 확인'
  }catch(e){status.textContent='정기 원고 확인 지연 · '+e.message+' · 5분 후 재시도'}
  finally{syncing=false;$('dailyCheck').disabled=false}
 }
