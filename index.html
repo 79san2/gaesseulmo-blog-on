@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172d45"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>개쓸모 블로그 ON V3.9.2</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172d45"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>개쓸모 블로그 ON V4.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#172d45;font:16px/1.55 system-ui,sans-serif}header{background:#172d45;color:white;padding:16px}header>div{max-width:720px;margin:auto;display:flex;align-items:center;gap:12px}header img{width:46px}h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 8px}p{margin:5px 0 12px}.muted,small{color:#526477;font-size:13px}header small{color:#dce5ed}main{max-width:720px;margin:auto;padding:14px}.card{background:white;border:1px solid #dfe6ee;border-radius:16px;padding:16px;margin-bottom:12px}.line{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.line input{flex:1;min-width:100px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,label.file{font:inherit;font-size:14px;font-weight:650;background:#f5f7fa;color:#172d45;border:1px solid #cdd8e2;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}button.primary{background:#172d45;color:white;border-color:#172d45}button.selected{background:#ffd451;border-color:#e0b92a}button.wide{width:100%;margin-top:8px}button:disabled{opacity:.5}label:not(.file){display:block;font-size:14px;font-weight:650;margin:12px 0 5px}input,textarea,select{width:100%;font:inherit;background:#fcfdff;color:#172d45;border:1px solid #cdd8e2;border-radius:10px;padding:10px;display:block;margin-top:5px}textarea{resize:vertical}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}.notice{background:#fff5d4;border:1px solid #eaddaa;padding:10px;border-radius:10px;font-size:13px;margin:8px 0}.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.image{background:#eef2f6;border-radius:9px;padding:7px;min-width:0}.image img,.placeholder{width:100%;aspect-ratio:1;object-fit:contain;background:#dfe6ee;border-radius:6px}.placeholder{display:grid;place-items:center;font-size:12px}.image label,.image button{width:100%;display:block;font-size:12px;text-align:center;padding:7px;margin-top:6px}.check{display:flex!important;align-items:flex-start;gap:9px;font-weight:400!important}.check input{width:20px;height:20px;flex-shrink:0;margin:1px 0}.record{border-bottom:1px solid #e0e6ed;padding:12px 0;overflow-wrap:anywhere}.record strong{display:block}.record .line{margin-top:6px}footer{text-align:center;padding:10px;color:#526477;font-size:12px}[hidden]{display:none!important}ol{padding-left:22px}li{padding:3px 0}#install{margin-left:auto;background:#ffd451}a{color:#21578a}.mini{padding:10px;background:#f5f7fa;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}.mini p{margin:4px 0}.pill{font-size:12px;color:#526477}.file{display:inline-block;text-align:center}.line label.file{flex:1}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}#duplicates{white-space:pre-wrap}#divResults{max-height:350px;overflow:auto}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #246cb1;outline-offset:2px}.article-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;border-radius:8px;padding:10px;margin:8px 0;max-height:360px;overflow:auto}.record .images{margin:10px 0}.record details{margin:10px 0}.record .image button{min-height:44px;padding:6px 3px}.record .image img{aspect-ratio:4/3;object-fit:contain}
 </style><style>.qa{padding:12px 14px;margin:12px 0;background:#f3f8fa;border-radius:12px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}.qa summary{font-weight:750;cursor:pointer}.qa p{white-space:pre-line;color:#40566b;margin:8px 0}.qa h4{margin:14px 0 4px}.qa .ok{color:#116553}.qa .warn{color:#944810}#ownRow input{width:auto}</style></head><body>
-<header><div><img src="icon.svg" alt=""><section><h1>개쓸모 블로그 ON V3.9.2</h1><small>쓸데없이 쓸모있네</small></section><button id="install" hidden>설치하기</button></div></header>
+<header><div><img src="icon.svg" alt=""><section><h1>개쓸모 블로그 ON V4.0</h1><small>쓸데없이 쓸모있네</small></section><button id="install" hidden>설치하기</button></div></header>
 <main><div class="notice">주제 입력 · 앱에서 제작 결과 받기 · 작성글 복사 · 사진별 JPG 받기</div>
 <div class="tabs"><button id="archiveTab" class="selected">작성글·사진 <span id="count">0</span></button><button id="makeTab">글 추가 제작</button></div>
 <section id="make" hidden><div class="card"><h2>오전 6시 정기 작성</h2><p class="muted">기존 요일별 자동 작성 규칙을 그대로 유지합니다. ChatGPT에서 작성된 정기 원고를 확인한 뒤 이곳에 등록하세요.</p><button id="openChat" class="wide primary">ChatGPT 정기 원고 확인</button><button id="regular" class="wide">정기 원고 등록</button></div>
@@ -15,12 +15,30 @@
 #updates{padding:14px 16px}#updates p{margin:6px 0;font-size:14px}#updates button{font-size:14px;padding:9px}#arrival{background:#fff4ce;color:#172d45;padding:12px;border-radius:12px;position:fixed;bottom:24px;left:5%;width:90%;z-index:100;box-shadow:0 4px 20px #0003}
 .image img{cursor:zoom-in}#viewer{border:none;border-radius:16px;padding:10px;width:min(96vw,800px);background:#11263a;color:white}#viewer::backdrop{background:#000c}#large{display:block;width:100%;max-height:73dvh;object-fit:contain}#pan{overflow:auto;max-height:74dvh}#large.zoom{width:200%;max-width:none;max-height:none}#viewer button{padding:10px;font-size:15px}
 </style>
-<div class="card" id="updates"><div class="line"><strong>오전 6시 정기 원고</strong><button id="dailyCheck">새 글 확인</button></div><p id="dailyInfo" class="muted" role="status">보관함 확인 중…</p><button class="wide primary" id="todayPost">오늘 원고 가져오기</button><button id="notifyOn">휴대폰 알림 켜기</button><p class="muted" id="notifyInfo">앱을 열어 두거나 다시 열 때 새 글을 받으면 알려드려요.</p></div>
+<div class="card" id="updates"><div class="line"><strong>오전 6시 정기 원고</strong></div><p id="dailyInfo" class="muted" role="status">보관함 확인 중…</p><button class="wide primary" id="todayPost">새 글 확인 · 오늘 원고 받기</button><button id="notifyOn">휴대폰 알림 켜기</button><p class="muted" id="notifyInfo">앱을 열어 두거나 다시 열 때 새 글을 받으면 알려드려요.</p></div>
 <button hidden id="arrival" role="status"></button>
-<dialog id="viewer"><div class="line"><strong id="photoName"></strong><button id="zoom">2배 확대</button><button id="dismiss">닫기</button></div><div id="pan"><img id="large" alt=""></div><div class="line"><button id="prevPhoto">‹ 이전</button><button id="getPhoto">JPG 받기</button><button id="nextPhoto">다음 ›</button></div></dialog><div class="card" hidden id="jobCard"><h2>제작 현황</h2><p class="muted">이 기기에서 앱을 열면 확인합니다. 앱을 열어 두면 1분마다 결과를 확인합니다.</p><p id="syncInfo" aria-live="polite"></p><div id="jobList"></div><button id="refreshJobs">지금 결과 확인</button></div><div class="card"><h2>작성글·사진</h2><p class="muted">글 전체 복사 버튼으로 네이버 블로그에 붙여넣고, 사진은 각각 JPG로 받으세요. ChatGPT의 공유 메뉴로 전달하거나 작성글을 복사하여 아래에서 가져오세요.</p><p id="archiveFeedback" role="status" class="muted"></p><div class="line"><button id="quickChat">블로그 프로젝트 열기</button><button id="pasteArticle">복사한 글 가져오기</button></div><p id="pendingTopic" class="muted"></p><div id="pastePanel" hidden><label>복사한 작성글<textarea id="pasteText" rows="7" placeholder="첫 줄 제목, 아래 본문을 붙여넣으세요."></textarea></label><button id="pasteApply" class="wide primary">작성글 가져오기</button></div><div id="shareInbox" class="mini" hidden><h2>공유로 받은 자료</h2><p class="muted">공유된 글과 사진을 이 기기에만 등록합니다. 사진은 원하는 원고를 선택한 후 추가하세요.</p><div id="incoming"></div></div><p id="shareFeedback" role="status" class="muted"></p><details><summary>ChatGPT에서 공유하는 방법</summary><p class="muted">ChatGPT에서 작성글 또는 이미지의 공유 메뉴를 열고 블로그 ON을 선택하세요. 대화 링크만 공유되는 경우에는 글 전체 복사 후 위의 가져오기 버튼을 사용하세요. 사진 공유가 지원되지 않는 앱에서는 이미지 파일을 내려받은 뒤 첨부할 수 있습니다. 공유 목록에 앱이 표시되는지는 휴대폰의 설치 방식에 따라 다릅니다.</p></details><div class="line"><input id="filter" placeholder="제목·관심사 검색"><button id="newDraft">+ 등록</button><select id="statusFilter" aria-label="보관함 상태"><option value="">전체 상태</option><option>완성본</option><option>검토 중</option></select></div><div id="records"></div></div><div class="card"><details><summary>보관함 관리 · 백업 및 복원</summary><p class="muted">원고와 사진은 현재 기기에만 저장됩니다. 브라우저 데이터 삭제 전 백업하세요.</p><div class="line"><button id="backup">전체 백업</button><label class="file">백업 불러오기<input id="restore" type="file" accept=".json,application/json" hidden></label></div></details></div></section>
-<section id="editor" hidden><div class="card"><div class="line"><h2>원고 및 최종 검수</h2><button id="close">닫기</button></div><p class="notice" id="editorStatus"></p><label>구분<select id="kind"><option>추가 작성</option><option>오전 6시 정기 작성</option></select></label><label>카테고리<select id="category"><option>생활정보·알뜰생활</option><option>복지정보·지원제도</option><option>오늘의 발견</option><option>K리그 한끗</option><option>축구</option><option>스포츠</option><option>영화·문화</option><option>여행</option><option>주식·배당</option></select></label><label>제목<input id="title"></label><button id="checkTitle" class="wide">유사 제목 검사</button><div id="duplicates" class="mini" hidden></div><details><summary>원고와 사진 일괄 등록</summary><p class="muted">TXT 또는 MD 원고 1개와 이미지 3개를 함께 선택하세요. 파일 이름 순서로 대표·비교·체크리스트에 배정하고 미리보기에서 확인합니다. JSON 원고 묶음도 불러올 수 있습니다.</p><label class="file">원고 + 사진 3장 선택<input id="batchFiles" type="file" accept=".txt,.md,image/*" multiple hidden></label> <label class="file">JSON 원고 묶음<input id="importPackage" type="file" accept=".json,application/json" hidden></label><p id="batchStatus" class="muted" role="status"></p></details><label>전체 원고<textarea id="body" rows="15" placeholder="완성된 원고를 붙여넣으세요."></textarea></label><button id="copyBody" class="wide primary">작성글 전체 복사</button><label>검수 메모<textarea id="notes" rows="3"></textarea></label><h2>독립 사진 3장</h2><div class="images" id="images"></div><button id="swap12" class="wide">사진 1 ↔ 2 순서 교체</button><button id="swap23" class="wide">사진 2 ↔ 3 순서 교체</button><p class="muted">사진 아래의 버튼을 눌러 각각 JPG로 다운로드하세요.</p><h2 style="margin-top:18px">최종 확인</h2><label id="ownRow" hidden><input type="checkbox" id="ownPhotos"> 여행 · 직접 촬영한 사진만 사용</label><div id="auditHere"></div><div id="checks"></div><button id="saveDraft" class="wide">검토 중 저장</button><button id="finish" class="wide primary">검수 완료 · 완성본 저장</button><small>사진 3장(직접 촬영 여행기는 1장 이상)과 최종 확인 항목을 모두 충족해야 완료됩니다. 네이버 자동 게시 기능은 없습니다.</small></div></section>
+<dialog id="viewer"><div class="line"><strong id="photoName"></strong><button id="zoom">2배 확대</button><button id="dismiss">닫기</button></div><div id="pan"><img id="large" alt=""></div><div class="line"><button id="prevPhoto">‹ 이전</button><button id="getPhoto">JPG 받기</button><button id="nextPhoto">다음 ›</button></div></dialog><div class="card" hidden id="jobCard"><h2>제작 현황</h2><p class="muted">이 기기에서 앱을 열면 확인합니다. 앱을 열어 두면 1분마다 결과를 확인합니다.</p><p id="syncInfo" aria-live="polite"></p><div id="jobList"></div><button id="refreshJobs">지금 결과 확인</button></div><div class="card"><h2>작성글·사진</h2><p class="muted">글 전체 복사 버튼으로 네이버 블로그에 붙여넣고, 사진은 각각 JPG로 받으세요.</p><p id="archiveFeedback" role="status" class="muted"></p><div id="shareInbox" class="mini" hidden><h2>공유로 받은 자료</h2><p class="muted">공유된 글과 사진을 이 기기에만 등록합니다. 사진은 원하는 원고를 선택한 후 추가하세요.</p><div id="incoming"></div></div><p id="shareFeedback" role="status" class="muted"></p><div class="line"><input id="filter" placeholder="제목·관심사 검색"><button id="newDraft">+ 등록</button><select id="statusFilter" aria-label="보관함 상태"><option value="">전체 상태</option><option>완성본</option><option>검토 중</option></select></div><div id="records"></div></div><div class="card"><details><summary>보관함 관리 · 백업 및 복원</summary><button id="pasteArticle">복사한 글 가져오기</button><div id="pastePanel" hidden><label>복사한 작성글<textarea id="pasteText" rows="7" placeholder="첫 줄 제목, 아래 본문을 붙여넣으세요."></textarea></label><button id="pasteApply" class="wide primary">작성글 가져오기</button></div><p class="muted">원고와 사진은 현재 기기에만 저장됩니다. 브라우저 데이터 삭제 전 백업하세요.</p><div class="line"><button id="backup">전체 백업</button><label class="file">백업 불러오기<input id="restore" type="file" accept=".json,application/json" hidden></label></div></details></div></section>
+<section id="editor" hidden><div class="card"><div class="line"><h2>원고 및 최종 검수</h2><button id="close">닫기</button></div><p class="notice" id="editorStatus"></p><label>구분<select id="kind"><option>추가 작성</option><option>보완 작성</option><option>오전 6시 정기 작성</option></select></label><label>카테고리<select id="category"><option>생활정보·알뜰생활</option><option>복지정보·지원제도</option><option>오늘의 발견</option><option>K리그 한끗</option><option>축구</option><option>스포츠</option><option>영화·문화</option><option>여행</option><option>주식·배당</option></select></label><label>제목<input id="title"></label><button id="checkTitle" class="wide">유사 제목 검사</button><div id="duplicates" class="mini" hidden></div><details><summary>원고와 사진 일괄 등록</summary><p class="muted">TXT 또는 MD 원고 1개와 이미지 3개를 함께 선택하세요. 파일 이름 순서로 대표·비교·체크리스트에 배정하고 미리보기에서 확인합니다. JSON 원고 묶음도 불러올 수 있습니다.</p><label class="file">원고 + 사진 3장 선택<input id="batchFiles" type="file" accept=".txt,.md,image/*" multiple hidden></label> <label class="file">JSON 원고 묶음<input id="importPackage" type="file" accept=".json,application/json" hidden></label><p id="batchStatus" class="muted" role="status"></p></details><label>전체 원고<textarea id="body" rows="15" placeholder="완성된 원고를 붙여넣으세요."></textarea></label><button id="copyBody" class="wide primary">작성글 전체 복사</button><label>검수 메모<textarea id="notes" rows="3"></textarea></label><h2>독립 사진 3장</h2><div class="images" id="images"></div><button id="swap12" class="wide">사진 1 ↔ 2 순서 교체</button><button id="swap23" class="wide">사진 2 ↔ 3 순서 교체</button><p class="muted">사진 아래의 버튼을 눌러 각각 JPG로 다운로드하세요.</p><h2 style="margin-top:18px">최종 확인</h2><label id="ownRow" hidden><input type="checkbox" id="ownPhotos"> 여행 · 직접 촬영한 사진만 사용</label><div id="auditHere"></div><div id="checks"></div><button id="saveDraft" class="wide">검토 중 저장</button><button id="finish" class="wide primary">검수 완료 · 완성본 저장</button><small>사진 3장(직접 촬영 여행기는 1장 이상)과 최종 확인 항목을 모두 충족해야 완료됩니다. 네이버 자동 게시 기능은 없습니다.</small></div></section>
 </main><footer>개쓸모 블로그 ON · 독립 개인용 제작실 · 게시 일정 및 유입 통계 제외</footer>
-<script>
+<style>
+#rev{width:min(94vw,510px);max-height:88dvh;border:0;border-radius:20px;color:#172d45;padding:20px;overflow:auto}
+#rev::backdrop{background:#102338a8}#rev h2{margin:0}#rev p{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#revOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(139px,1fr));gap:7px}
+#revOptions label{display:flex;align-items:center;gap:6px;padding:10px 6px;margin:0;border-radius:10px;background:#f0f4f8;font-size:14px}
+#revOptions input{width:18px;min-height:18px;height:18px;margin:0;accent-color:#173d60}
+#revOptions label:has(:checked){background:#fff2c1}
+#rev .notice{padding:10px}#revSend{margin-top:8px}.revBtn{background:#fff2c1;color:#172d45;flex:1}
+</style>
+<dialog id="rev" aria-labelledby="revHeading">
+<div class="line"><h2 id="revHeading">재검토·보완 작성</h2><button id="revClose">닫기</button></div>
+<p id="revTitle"></p><strong>보완할 항목을 선택하세요</strong>
+<p>여러 항목을 선택하거나 아래에 직접 적을 수 있어요.</p>
+<div id="revOptions"><label><input type="checkbox" value="전체 재검토">전체 재검토</label><label><input type="checkbox" value="제목 개선">제목 개선</label><label><input type="checkbox" value="내용 보완">내용 보완</label><label><input type="checkbox" value="최신 정보 확인">최신 정보 확인</label><label><input type="checkbox" value="문장 다듬기">문장 다듬기</label><label><input type="checkbox" value="검색 노출 개선">검색 노출 개선</label></div>
+<label>직접 요청<textarea id="revNote" rows="3" maxlength="2000" placeholder="예) 도입을 짧게 줄이고 신청 사례를 추가해 주세요."></textarea></label>
+<p>수정본은 별도 글로 받습니다. 기존 사진을 그대로 사용합니다.</p>
+<p class="notice">공개 GitHub에 제목·본문·분류·보완 요청과 수정본이 공개됩니다. 개인정보는 제외해 주세요.</p>
+<label id="revAuth">저장소 전용 GitHub 토큰<input type="password" autocomplete="off" id="revKey" placeholder="현재 요청에만 사용"></label>
+<p id="revInfo" role="status"></p><button class="wide primary" id="revSend">보완 작성 요청</button></dialog><script>
 'use strict';
 const $=id=>document.getElementById(id),defaults=['축구','할인정보','복지','정부정책','영화','여행','배당·주식'],checkLabels=['공식 출처·금액·날짜 및 정보 유효성 확인','기존 글 중복 및 제목·본문 차별성 재점검','고정 인사말·한 끗 팁·링크·해시태그·오타 확인','사진별 내용·글자·숫자·브랜드·가독성 확인'],imageLabels=['대표','비교·절차','체크리스트'];
 let topics=defaults.slice(),items=[],current=null,managing=false,installPrompt;
@@ -36,7 +54,7 @@ async function copy(t){try{await navigator.clipboard.writeText(t);return true}ca
 function chatUrl(){try{const u=new URL(localStorage.getItem('gbo-chat')||'https://chatgpt.com/');if(u.protocol==='https:'&&u.hostname==='chatgpt.com')return u.href}catch{}return 'https://chatgpt.com/'}
 $('chatUrl').value=chatUrl();$('chatUrl').onchange=()=>{try{const u=new URL($('chatUrl').value);if(u.protocol!=='https:'||u.hostname!=='chatgpt.com')throw Error();localStorage.setItem('gbo-chat',u.href)}catch{alert('https://chatgpt.com/ 주소를 입력하세요.');$('chatUrl').value=chatUrl()}};
 function build(){const t=$('topic').value.trim(),d=$('detail').value.trim();if(!t&&!d){alert('관심사 또는 요청사항을 입력하세요.');return ''}return ['개쓸모 네이버 블로그 추가 글 1개 제작. 기존 오전 6시 자동화 및 요일별 규칙 변경 금지.','관심사: '+(t||'입력 링크 주제'),'추가 요청: '+(d||'최신 이슈 중심'),'기존 보관 원고 제목: '+(allTitles().map(r=>r.title).join(' / ')||'등록 없음')+' 및 프로젝트 기록 중복 확인.','최신 공식 자료 교차 검증, 실제 확인 가능한 검색패턴과 검색 의도 반영. 차별성 및 시의성 높은 독립 글 1개 선정. 미확인 검색량 주장 금지. 할인 종료 1~2일 남은 행사 제외, 7일 이상 우선. K리그 비시즌 경기장·주차 정기글은 사용자 재개 요청까지 중단. 애드포스트 외 제휴마케팅 제외.','기존 개쓸모 고정 인사말, 1500~2000자 내외 복사용 본문, 한 끗 팁, 공식 링크와 확인일, 검증된 영상 링크가 있으면 추가, 해시태그.','실사풍 대표·비교/절차·체크리스트 독립 이미지 3장 실제 제작. 대표 이미지 1은 인사말 앞, 핵심 비교·절차 뒤 이미지 2, 한 끗 팁 뒤 이미지 3을 배치하고 각각 캡션을 표시. 공식 출처·확인일·마무리 인사 후 AI 참고 안내는 해시태그 직전 1회. 글과 사진의 사실·숫자·날짜·오타 및 모바일 가독성 검수. 미완료 이미지는 완성으로 표시 금지.','배당·배당락·배당주 주제는 https://raw.githubusercontent.com/79san2/kospi200-dividend-alert/main/data/stocks.json 최신 데이터 우선 조회 후 DART·KRX·기업 IR 공시, 정정 여부 및 최신 편입 여부를 교차검증. 지난 매수일 제외, 확정·예상·지급·공시 대기 구분. 최신 데이터 확인 불가 시 명시.','실제 검색 의도와 기존 게시글의 주제까지 비교하고, 동일·유사 내용은 새로운 관점이 있는 경우에만 작성.','전체 복사 가능한 완성 원고와 개별 JPG 3장(01-대표, 02-비교, 03-체크리스트) 제공. 원고 파일이나 ZIP은 필요하지 않음. 최종 작성글은 제목을 첫 줄에 쓰고 본문을 바로 이어서 복사하기 쉽게 제공. 미확인·미완료 항목 표시. 광고성·개인 체험 창작·직접 게시 금지.'].join('\n')}
-function handoff(open){const p=build();if(!p)return;$('requestPanel').hidden=false;$('request').value=p;copy(p).then(ok=>status(ok?'제작 요청문 복사 완료 · ChatGPT에서 붙여넣고 전송하세요.':'요청문을 직접 복사하세요.'));if(open){try{localStorage.setItem('gbo-pending-topic',$('topic').value.trim()||'추가 글 제작');showPending()}catch{}window.open(chatUrl(),'_blank','noopener')}}$('produce').onclick=()=>handoff(true);$('copyRequest').onclick=()=>handoff(false);
+function handoff(open){const p=build();if(!p)return;$('requestPanel').hidden=false;$('request').value=p;copy(p).then(ok=>status(ok?'제작 요청문 복사 완료 · ChatGPT에서 붙여넣고 전송하세요.':'요청문을 직접 복사하세요.'));if(open){try{localStorage.setItem('gbo-pending-topic',$('topic').value.trim()||'추가 글 제작')}catch{}window.open(chatUrl(),'_blank','noopener')}}$('produce').onclick=()=>handoff(true);$('copyRequest').onclick=()=>handoff(false);
 
 function quality(r,others){
  const title=String(r.title||'').trim(),body=String(r.body||'').replace(/\r/g,'').trim(),cat=r.category,trip=cat==='여행',own=trip&&r.ownPhotos
@@ -155,7 +173,7 @@ $('copyBody').onclick=()=>{if(!$('title').value.trim()||!$('body').value.trim())
 function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}function textDownload(t,name,type='text/plain;charset=utf-8'){const u=URL.createObjectURL(new Blob([t],{type}));download(u,name);setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function load(){try{items=(await db('getAll')).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));$('count').textContent=items.length;drawRecords();updateTitleCount()}catch(e){$('records').textContent='보관함 오류: '+e.message}}
 function saveImage(src,title,i){try{if(typeof src!=='string'||!src.startsWith('data:image/jpeg;base64,'))throw Error('JPG 사진이 등록되지 않았습니다.');const bytes=Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));download(url,safeName(title)+'_'+(i+1)+'_'+imageLabels[i]+'.jpg');setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){alert('사진 다운로드 실패: '+e.message)}}
-function drawRecords(){const n=$('records'),q=$('filter').value.toLowerCase();n.replaceChildren();const found=items.filter(r=>(r.title+' '+r.topic+' '+r.category).toLowerCase().includes(q)&&(!$('statusFilter').value||r.status===$('statusFilter').value));if(!found.length){n.textContent='등록된 작성글이 없습니다. + 등록으로 추가할 수 있습니다.';return}found.forEach(r=>{const b=document.createElement('article'),t=document.createElement('strong'),s=document.createElement('small'),l=document.createElement('div'),o=document.createElement('button'),d=document.createElement('button'),cp=document.createElement('button'),preview=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('div');b.className='record';t.textContent=r.title;s.textContent=r.kind+' · '+r.category+' · '+r.status;cp.className='wide primary';cp.textContent='작성글 전체 복사';cp.disabled=!String(r.body||'').trim();cp.onclick=()=>copy(recordText(r.title,r.body)).then(ok=>{if(ok)$('archiveFeedback').textContent='복사 완료 · '+r.title+' · 네이버 블로그에 붙여넣으세요.'});summary.textContent='본문 미리보기';body.className='article-preview';body.textContent=String(r.body||'');preview.append(summary,body);const photos=document.createElement('div');photos.className='images';imageLabels.forEach((label,i)=>{const panel=document.createElement('div'),caption=document.createElement('small'),btn=document.createElement('button');panel.className='image';caption.textContent=label;panel.append(caption);const src=r.images?.[i];if(typeof src==='string'&&src.startsWith('data:image/jpeg;base64,')){const img=document.createElement('img');img.src=src;img.alt=label;expandable(img,r.images,i,r.title);img.loading='lazy';panel.append(img);btn.textContent='JPG 다운로드';btn.onclick=()=>saveImage(src,r.title,i)}else{const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.textContent='사진 없음';panel.append(placeholder);btn.textContent='미등록';btn.disabled=true}panel.append(btn);photos.append(panel)});l.className='line';o.textContent='편집';o.onclick=()=>edit(r);d.textContent='삭제';d.onclick=async()=>{if(confirm('이 원고를 삭제할까요?')){await db('delete',r.id);if(current?.id===r.id){current=null;$('editor').hidden=true}await load()}};l.append(o,d);b.append(t,s,cp,report(r),preview,photos,l);n.append(b)})}$('filter').oninput=drawRecords;$('statusFilter').onchange=drawRecords;load();
+function drawRecords(){const n=$('records'),q=$('filter').value.toLowerCase();n.replaceChildren();const found=items.filter(r=>(r.title+' '+r.topic+' '+r.category).toLowerCase().includes(q)&&(!$('statusFilter').value||r.status===$('statusFilter').value));if(!found.length){n.textContent='등록된 작성글이 없습니다. + 등록으로 추가할 수 있습니다.';return}found.forEach(r=>{const b=document.createElement('article'),t=document.createElement('strong'),s=document.createElement('small'),l=document.createElement('div'),o=document.createElement('button'),d=document.createElement('button'),cp=document.createElement('button'),preview=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('div');b.className='record';t.textContent=r.title;s.textContent=r.kind+' · '+r.category+' · '+r.status;cp.className='wide primary';cp.textContent='작성글 전체 복사';cp.disabled=!String(r.body||'').trim();cp.onclick=()=>copy(recordText(r.title,r.body)).then(ok=>{if(ok)$('archiveFeedback').textContent='복사 완료 · '+r.title+' · 네이버 블로그에 붙여넣으세요.'});summary.textContent='본문 미리보기';body.className='article-preview';body.textContent=String(r.body||'');preview.append(summary,body);const photos=document.createElement('div');photos.className='images';imageLabels.forEach((label,i)=>{const panel=document.createElement('div'),caption=document.createElement('small'),btn=document.createElement('button');panel.className='image';caption.textContent=label;panel.append(caption);const src=r.images?.[i];if(typeof src==='string'&&src.startsWith('data:image/jpeg;base64,')){const img=document.createElement('img');img.src=src;img.alt=label;expandable(img,r.images,i,r.title);img.loading='lazy';panel.append(img);btn.textContent='JPG 다운로드';btn.onclick=()=>saveImage(src,r.title,i)}else{const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.textContent='사진 없음';panel.append(placeholder);btn.textContent='미등록';btn.disabled=true}panel.append(btn);photos.append(panel)});l.className='line';o.textContent='편집';o.onclick=()=>edit(r);d.textContent='삭제';d.onclick=async()=>{if(confirm('이 원고를 삭제할까요?')){await db('delete',r.id);if(current?.id===r.id){current=null;$('editor').hidden=true}await load()}};const rev=document.createElement('button');rev.className='revBtn wide';rev.textContent='재검토·보완 작성';rev.onclick=()=>window.openRevision(r);l.append(o,d);b.append(t,s,cp,rev,report(r),preview,photos,l);n.append(b)})}$('filter').oninput=drawRecords;$('statusFilter').onchange=drawRecords;load();
 $('backup').onclick=()=>textDownload(JSON.stringify({version:1,topics,items,publishedTitles:published}),'gaesseulmo-backup.json','application/json');
 $('restore').onchange=async()=>{try{const f=$('restore').files[0];if(!f)return;const d=JSON.parse(await f.text());if(d.version!==1||!Array.isArray(d.items)||!d.items.every(r=>r&&typeof r.id==='string'&&typeof r.title==='string'&&typeof r.body==='string'&&Array.isArray(r.images)&&r.images.length===3&&r.images.every(x=>x===null||typeof x==='string'&&x.startsWith('data:image/jpeg;base64,'))&&Array.isArray(r.checks)&&r.checks.length===4))throw Error('지원하지 않는 백업 형식');if(!confirm('보관함에 백업을 합칠까요? 같은 ID는 덮어씁니다.'))return;for(const r of d.items)await db('put',r);if(Array.isArray(d.topics)){topics=[...new Set([...topics,...d.topics.filter(x=>typeof x==='string').map(x=>x.slice(0,60))])];saveTopics()}if(Array.isArray(d.publishedTitles)){published=[...new Set([...published,...d.publishedTitles.filter(x=>typeof x==='string')])];persistPublished()}await load();alert('복원 완료')}catch(e){alert('복원 실패: '+e.message)}finally{$('restore').value=''}};
 
@@ -188,8 +206,8 @@ $('loadDividend').onclick=async()=>{const btn=$('loadDividend');btn.disabled=tru
 
 const inboxDb=new Promise((resolve,reject)=>{const r=indexedDB.open('gbo-share-inbox',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('shares'))r.result.createObjectStore('shares',{keyPath:'id'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
 async function inboxOp(op,arg){const d=await inboxDb;return new Promise((resolve,reject)=>{const t=d.transaction('shares',op==='getAll'?'readonly':'readwrite'),s=t.objectStore('shares'),r=op==='getAll'?s.getAll():s[op](arg);t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}
-function showPending(){let t='';try{t=localStorage.getItem('gbo-pending-topic')||''}catch{}$('pendingTopic').textContent=t?'최근 제작 요청: '+t+' · ChatGPT에서 전송 및 제작 확인':'기존 블로그 프로젝트에 연결하려면 글 추가 제작에서 프로젝트 URL을 설정하세요.'}
-showPending();$('quickChat').onclick=()=>window.open(chatUrl(),'_blank','noopener');
+
+
 function isLinkOnly(s){const t=String(s||'').trim();return /^https?:\/\/\S+$/i.test(t)}
 function sharedText(s){const t=String(s||'').replace(/^\uFEFF/,'').trim();if(!t||isLinkOnly(t))throw Error('공유 링크가 아닌 작성글 전체를 복사해 주세요.');return draftFromText(t,'공유 글')}
 function message(t){$('shareFeedback').textContent=t}
@@ -218,6 +236,51 @@ async function api(path,token,method='GET',body){
  if(!res.ok)throw Error('GitHub '+res.status+' · 연결 권한과 요청 한도를 확인하세요.')
  return res.json()
 }
+
+let source=null
+window.openRevision=r=>{
+ source=r
+ $('revTitle').textContent=r.title
+ $('revNote').value='';$('revKey').value=''
+ $('revAuth').hidden=$('ghKey').value.trim().startsWith('github_pat_')
+ $('revInfo').textContent=''
+ for(const c of $('revOptions').querySelectorAll('input'))c.checked=false
+ $('rev').showModal();$('rev').scrollTop=0
+}
+$('revClose').onclick=()=>$('rev').close()
+$('rev').onclose=()=>{$('revKey').value='';source=null}
+$('rev').oncancel=e=>{if($('revSend').disabled)e.preventDefault()}
+$('revSend').onclick=async()=>{
+ const r=source,focus=Array.from($('revOptions').querySelectorAll('input:checked'),el=>el.value),comment=$('revNote').value.trim()
+ const say=t=>$('revInfo').textContent=t
+ if(!r||!r.title.trim()||!r.body.trim())return say('먼저 제목과 본문을 저장하세요.')
+ if(!focus.length&&!comment)return say('보완 항목을 선택하거나 요청을 적어 주세요.')
+ if(jobs().some(j=>j.parentId===r.id&&!j.done))return say('이 글의 보완 요청이 이미 진행 중입니다.')
+ const token=($('revAuth').hidden?$('ghKey'):$('revKey')).value.trim()
+ if(!token.startsWith('github_pat_'))return say('글 추가 제작에 사용하는 GitHub 토큰을 입력해 주세요.')
+ const topic='[보완] '+r.title,detail=JSON.stringify({mode:'revise-v1',title:r.title,body:r.body,category:r.category,ownPhotos:!!r.ownPhotos,focus,comment})
+ if(detail.length>30000)return say('요청 내용과 원고를 합쳐 30,000자 이내로 줄여 주세요.')
+ if(!confirm('기존 제목과 본문, 분류, 보완 요청 및 수정본이 공개됩니다. 요청할까요?'))return
+ $('revClose').disabled=$('revSend').disabled=true
+ say('보완 요청 등록 중…')
+ try{
+ await enqueue(topic,detail,token,r.id)
+ $('rev').close();tab('archive');$('jobCard').scrollIntoView({behavior:'smooth'})
+ }catch(e){say(e.message+' · 접수 상태를 확인해 주세요.');$('revAuth').hidden=false}
+ finally{$('revClose').disabled=$('revSend').disabled=false;render()}
+}
+async function enqueue(topic,detail,token,parentId=null){
+ const id=crypto.randomUUID(),branch='blogon/'+id
+
+ const main=await api('/git/ref/heads/main',token)
+ await api('/git/refs',token,'POST',{ref:'refs/heads/'+branch,sha:main.object.sha})
+ const content=btoa(Array.from(new TextEncoder().encode(JSON.stringify({id,topic,detail})),b=>String.fromCharCode(b)).join(''))
+ await api('/contents/'+branch+'/request.json',token,'PUT',{message:'BlogON request '+id,branch,content})
+ const job={id,topic,parentId,state:'접수 확인 중'}
+ const pr=await api('/pulls',token,'POST',{head:branch,base:'main',title:'BLOGON '+id,body:'블로그ON 공개 제작 요청 · 병합하지 마세요.'})
+ saveJob({...job,state:'접수 완료 · 결과 등록 대기',number:pr.number})
+ render();return pr
+}
 async function submit(){
  const topic=$('topic').value.trim(),detail=$('detail').value.trim(),token=$('ghKey').value.trim()
  if(!topic||detail.length>4000)return info('주제와 4,000자 이내의 추가 요청을 입력하세요.')
@@ -225,16 +288,8 @@ async function submit(){
  if(!confirm('주제와 추가 요청, 완성 원고 및 사진이 모두 공개됩니다. 제작할까요?'))return
  $('queuePost').disabled=true
  try{
- const id=crypto.randomUUID(),branch='blogon/'+id
  info('요청 등록 중…')
- const main=await api('/git/ref/heads/main',token)
- await api('/git/refs',token,'POST',{ref:'refs/heads/'+branch,sha:main.object.sha})
- const content=btoa(Array.from(new TextEncoder().encode(JSON.stringify({id,topic,detail})),b=>String.fromCharCode(b)).join(''))
- await api('/contents/'+branch+'/request.json',token,'PUT',{message:'BlogON request '+id,branch,content})
- const job={id,topic,state:'접수 확인 중'}
- saveJob(job)
- const pr=await api('/pulls',token,'POST',{head:branch,base:'main',title:'BLOGON '+id,body:'블로그ON 공개 제작 요청 · 병합하지 마세요.'})
- saveJob({...job,state:'접수 완료 · 결과 등록 대기',number:pr.number})
+ const pr=await enqueue(topic,detail,token)
  info('접수 완료 #'+pr.number+' · 작성글·사진에서 확인하세요.')
  tab('archive')
  }catch(e){info(e.message+' · 접수 여부를 확인한 뒤 다시 시도하세요.')}
@@ -278,7 +333,15 @@ async function receive(j){
  else if(j.number)j.state='접수 완료 · 결과 등록 대기'
  return
  }
- if(d.id!==j.id||typeof d.title!=='string'||!d.title.trim()||typeof d.body!=='string'||!d.body.trim()||!Array.isArray(d.images)||d.images.length!==3)throw Error('결과 형식 확인 필요')
+ if(d.id!==j.id||typeof d.title!=='string'||!d.title.trim()||typeof d.body!=='string'||!d.body.trim()||(!j.parentId&&(!Array.isArray(d.images)||d.images.length!==3)))throw Error('결과 형식 확인 필요')
+ if(j.parentId){
+ const rows=await db('getAll'),base=rows.find(r=>r.id===j.parentId)
+ if(!rows.some(r=>r.id===j.id)){
+ const revision={...fresh('보완 작성'),id:j.id,parentId:j.parentId,category:base?.category||classify(d.title,j.topic),classified:true,topic:base?.topic||j.topic,title:d.title,body:d.body,notes:String(d.notes||''),images:base?.images?.slice()||[null,null,null],ownPhotos:!!base?.ownPhotos}
+ await db('add',revision);announce(j,d.title)
+ }
+ $('filter').value='';$('statusFilter').value='';await load();j.done=true;j.state=base?'보완 완료 · 별도 저장':'보완 완료 · 원본 삭제로 사진 확인 필요';return
+ }
  const images=[]
  for(let i=0;i<3;i++){
  let src=d.images[i]
@@ -314,8 +377,8 @@ async function check(){
 }
 let syncing=false,lastSync=0
 async function syncDaily(force=false){
- if(syncing||document.hidden||(!force&&Date.now()-lastSync<300000))return
- syncing=true;lastSync=Date.now();$('todayPost').disabled=$('dailyCheck').disabled=true
+ if((syncing&&force!=='others')||document.hidden||(!force&&Date.now()-lastSync<300000))return
+ syncing=true;lastSync=Date.now();$('todayPost').disabled=true
  const status=$('dailyInfo')
  try{
  status.textContent='정기 원고 확인 중…'
@@ -329,7 +392,7 @@ async function syncDaily(force=false){
  const failures=[]
  for(const id of ids.slice().reverse()){
  try{
- if(seen.has(id)&&!(force&&id===today&&!(await db('getAll')).some(r=>r.id===id)))continue
+ if((force==='others'&&id===today)||seen.has(id))continue
  status.textContent=id+' 원고와 사진 받는 중…'
  const j={daily:true,id,topic:'정기 원고 '+id}
  await receive(j)
@@ -339,7 +402,7 @@ async function syncDaily(force=false){
  }
  status.textContent=(failures.length?failures.join(' / ')+' · 5분 후 재시도 · ':'')+(delayed?'오늘 원고 미도착 · 제작 또는 전송 대기 · ':'')+(count?'새 원고 '+count+'건 수신':ids.length?'최근 발행 '+ids[0]:'첫 정기 원고 등록 대기')+' · '+new Date().toLocaleTimeString('ko-KR')+' 확인'
  }catch(e){status.textContent='정기 원고 확인 지연 · '+e.message+' · 5분 후 재시도'}
- finally{syncing=false;$('todayPost').disabled=$('dailyCheck').disabled=false}
+ finally{if(force!=='others'){syncing=false;$('todayPost').disabled=false}}
 }
 async function migrate(){
  for(const r of await db('getAll')){
@@ -352,9 +415,10 @@ async function migrate(){
 $('todayPost').onclick=async()=>{
  if(syncing)return
  syncing=true
- $('todayPost').disabled=$('dailyCheck').disabled=true
+ $('todayPost').disabled=true
  const status=$('dailyInfo'),id=new Date(Date.now()+32400000).toISOString().slice(0,10)
  try{
+ await syncDaily('others')
  status.textContent=id+' 원고와 사진 3장 확인 중…'
  const j={id,topic:'정기 원고 '+id,daily:true,manual:true}
  await receive(j)
@@ -368,9 +432,9 @@ $('todayPost').onclick=async()=>{
  node.querySelector('details:not(.qa)')?.setAttribute('open','')
  node.scrollIntoView({behavior:'smooth',block:'start'})
  }catch(e){status.textContent='오늘 원고 확인 실패 · '+e.message}
- finally{syncing=false;$('todayPost').disabled=$('dailyCheck').disabled=false}
+ finally{syncing=false;$('todayPost').disabled=false}
 }
-$('dailyCheck').onclick=()=>syncDaily(true)
+
 migrate().catch(()=>{}).finally(()=>{syncDaily();check()})
 setInterval(()=>syncDaily(),300000)
 document.addEventListener('visibilitychange',()=>syncDaily())
