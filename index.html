@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172d45"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>개쓸모 블로그 ON V3.6</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172d45"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>개쓸모 블로그 ON V3.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#172d45;font:16px/1.55 system-ui,sans-serif}header{background:#172d45;color:white;padding:16px}header>div{max-width:720px;margin:auto;display:flex;align-items:center;gap:12px}header img{width:46px}h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 8px}p{margin:5px 0 12px}.muted,small{color:#526477;font-size:13px}header small{color:#dce5ed}main{max-width:720px;margin:auto;padding:14px}.card{background:white;border:1px solid #dfe6ee;border-radius:16px;padding:16px;margin-bottom:12px}.line{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.line input{flex:1;min-width:100px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,label.file{font:inherit;font-size:14px;font-weight:650;background:#f5f7fa;color:#172d45;border:1px solid #cdd8e2;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}button.primary{background:#172d45;color:white;border-color:#172d45}button.selected{background:#ffd451;border-color:#e0b92a}button.wide{width:100%;margin-top:8px}button:disabled{opacity:.5}label:not(.file){display:block;font-size:14px;font-weight:650;margin:12px 0 5px}input,textarea,select{width:100%;font:inherit;background:#fcfdff;color:#172d45;border:1px solid #cdd8e2;border-radius:10px;padding:10px;display:block;margin-top:5px}textarea{resize:vertical}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}.notice{background:#fff5d4;border:1px solid #eaddaa;padding:10px;border-radius:10px;font-size:13px;margin:8px 0}.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.image{background:#eef2f6;border-radius:9px;padding:7px;min-width:0}.image img,.placeholder{width:100%;aspect-ratio:1;object-fit:contain;background:#dfe6ee;border-radius:6px}.placeholder{display:grid;place-items:center;font-size:12px}.image label,.image button{width:100%;display:block;font-size:12px;text-align:center;padding:7px;margin-top:6px}.check{display:flex!important;align-items:flex-start;gap:9px;font-weight:400!important}.check input{width:20px;height:20px;flex-shrink:0;margin:1px 0}.record{border-bottom:1px solid #e0e6ed;padding:12px 0;overflow-wrap:anywhere}.record strong{display:block}.record .line{margin-top:6px}footer{text-align:center;padding:10px;color:#526477;font-size:12px}[hidden]{display:none!important}ol{padding-left:22px}li{padding:3px 0}#install{margin-left:auto;background:#ffd451}a{color:#21578a}.mini{padding:10px;background:#f5f7fa;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}.mini p{margin:4px 0}.pill{font-size:12px;color:#526477}.file{display:inline-block;text-align:center}.line label.file{flex:1}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}#duplicates{white-space:pre-wrap}#divResults{max-height:350px;overflow:auto}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #246cb1;outline-offset:2px}.article-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;border-radius:8px;padding:10px;margin:8px 0;max-height:360px;overflow:auto}.record .images{margin:10px 0}.record details{margin:10px 0}.record .image button{min-height:44px;padding:6px 3px}.record .image img{aspect-ratio:4/3;object-fit:contain}
 </style></head><body>
-<header><div><img src="icon.svg" alt=""><section><h1>개쓸모 블로그 ON V3.6</h1><small>쓸데없이 쓸모있네</small></section><button id="install" hidden>설치하기</button></div></header>
+<header><div><img src="icon.svg" alt=""><section><h1>개쓸모 블로그 ON V3.7</h1><small>쓸데없이 쓸모있네</small></section><button id="install" hidden>설치하기</button></div></header>
 <main><div class="notice">주제 입력 · 앱에서 제작 결과 받기 · 작성글 복사 · 사진별 JPG 받기</div>
 <div class="tabs"><button id="archiveTab" class="selected">작성글·사진 <span id="count">0</span></button><button id="makeTab">글 추가 제작</button></div>
 <section id="make" hidden><div class="card"><h2>오전 6시 정기 작성</h2><p class="muted">기존 요일별 자동 작성 규칙을 그대로 유지합니다. ChatGPT에서 작성된 정기 원고를 확인한 뒤 이곳에 등록하세요.</p><button id="openChat" class="wide primary">ChatGPT 정기 원고 확인</button><button id="regular" class="wide">정기 원고 등록</button></div>
@@ -11,7 +11,7 @@
 <details id="authBox"><summary>GitHub 연결 설정</summary><p>79san2 계정으로 이 저장소만 선택하고 Contents와 Pull requests를 Read and write로 설정하세요. 토큰은 현재 화면에서만 사용합니다.</p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">저장소 전용 토큰 만들기</a><input id="ghKey" type="password" autocomplete="off" placeholder="GitHub fine-grained 토큰"><button id="forgetKey">토큰 지우기</button></details>
 <button id="queuePost" class="wide primary">앱에서 원고와 사진 3장 제작</button><p role="status" id="jobInfo"></p><button id="produce" class="wide">수동으로 ChatGPT 열기</button><button id="copyRequest" class="wide">요청문만 복사</button><div id="requestPanel" hidden><label>제작 요청문<textarea id="request" rows="6" readonly></textarea></label></div><p id="progress" class="muted" role="status">수동 방식은 제작 요청문을 복사한 뒤 ChatGPT를 엽니다. 프로젝트에 붙여넣고 전송하세요. 완성된 원고와 사진 3장은 이 앱에 등록해 보관합니다.</p><details><summary>ChatGPT 프로젝트 연결 주소</summary><label>프로젝트 URL<input id="chatUrl" type="url" placeholder="https://chatgpt.com/"></label><p class="muted">기존 네이버 블로그 프로젝트 주소를 입력하면 연결할 수 있습니다.</p></details></div>
 <div class="card"><h2>배당알리미 연계</h2><p class="muted">배당알리미의 최신 공개 데이터를 직접 불러옵니다. 공시 원문 확인 전 확정 일정으로 사용하지 않습니다.</p><div class="line"><button id="loadDividend">최신 데이터 확인</button><a href="https://github.com/79san2/kospi200-dividend-alert" target="_blank" rel="noopener">배당알리미 자료</a></div><p id="divStatus" class="muted" role="status">아직 조회하지 않았습니다.</p><label>종목명 또는 종목코드<input id="divQuery" placeholder="예: 삼성전자, 005930"></label><div id="divResults"></div><button id="divTopic" class="wide">배당 관련 글 제작 요청 준비</button></div><div class="card"><h2>중복 검수 자료</h2><p class="muted">보관함 전체 제목을 제작 요청에 포함합니다. 네이버에 이미 게시한 제목은 아래에 한 줄씩 등록하세요.</p><label>기존 게시글 제목<textarea id="publishedTitles" rows="4" placeholder="게시글 제목을 한 줄씩 입력"></textarea></label><button id="savePublished" class="wide">게시글 제목 목록 저장</button><p id="titleCount" class="muted" role="status"></p><button id="checkTopic" class="wide">현재 관심사 유사 제목 확인</button><div id="topicMatches" class="mini" hidden></div></div><div class="card"><h2>제작 과정</h2><ol><li>최신 글감·검색 의도·중복 조사</li><li>차별화된 제목 및 원고 작성</li><li>독립 사진 3장 제작</li><li>1차 검수 및 재점검·보완</li><li>최종 완성본 등록 및 저장</li></ol><small>ChatGPT에서 제작·검수합니다. 요청 전송과 결과 등록은 직접 진행하며 별도 API를 호출하지 않습니다. 게시 전 공식 원문과 이미지를 확인하세요.</small></div></section>
-<section id="archive"><div class="card" hidden id="jobCard"><h2>제작 현황</h2><p class="muted">이 기기에서 앱을 열면 확인합니다. 열어 둔 동안 4분마다 갱신합니다.</p><div id="jobList"></div><button id="refreshJobs">지금 결과 확인</button></div><div class="card"><h2>작성글·사진</h2><p class="muted">글 전체 복사 버튼으로 네이버 블로그에 붙여넣고, 사진은 각각 JPG로 받으세요. ChatGPT의 공유 메뉴로 전달하거나 작성글을 복사하여 아래에서 가져오세요.</p><p id="archiveFeedback" role="status" class="muted"></p><div class="line"><button id="quickChat">블로그 프로젝트 열기</button><button id="pasteArticle">복사한 글 가져오기</button></div><p id="pendingTopic" class="muted"></p><div id="pastePanel" hidden><label>복사한 작성글<textarea id="pasteText" rows="7" placeholder="첫 줄 제목, 아래 본문을 붙여넣으세요."></textarea></label><button id="pasteApply" class="wide primary">작성글 가져오기</button></div><div id="shareInbox" class="mini" hidden><h2>공유로 받은 자료</h2><p class="muted">공유된 글과 사진을 이 기기에만 등록합니다. 사진은 원하는 원고를 선택한 후 추가하세요.</p><div id="incoming"></div></div><p id="shareFeedback" role="status" class="muted"></p><details><summary>ChatGPT에서 공유하는 방법</summary><p class="muted">ChatGPT에서 작성글 또는 이미지의 공유 메뉴를 열고 블로그 ON을 선택하세요. 대화 링크만 공유되는 경우에는 글 전체 복사 후 위의 가져오기 버튼을 사용하세요. 사진 공유가 지원되지 않는 앱에서는 이미지 파일을 내려받은 뒤 첨부할 수 있습니다. 공유 목록에 앱이 표시되는지는 휴대폰의 설치 방식에 따라 다릅니다.</p></details><div class="line"><input id="filter" placeholder="제목·관심사 검색"><button id="newDraft">+ 등록</button><select id="statusFilter" aria-label="보관함 상태"><option value="">전체 상태</option><option>완성본</option><option>검토 중</option></select></div><div id="records"></div></div><div class="card"><details><summary>보관함 관리 · 백업 및 복원</summary><p class="muted">원고와 사진은 현재 기기에만 저장됩니다. 브라우저 데이터 삭제 전 백업하세요.</p><div class="line"><button id="backup">전체 백업</button><label class="file">백업 불러오기<input id="restore" type="file" accept=".json,application/json" hidden></label></div></details></div></section>
+<section id="archive"><div class="card" hidden id="jobCard"><h2>제작 현황</h2><p class="muted">이 기기에서 앱을 열면 확인합니다. 앱을 열어 두면 1분마다 결과를 확인합니다.</p><p id="syncInfo" aria-live="polite"></p><div id="jobList"></div><button id="refreshJobs">지금 결과 확인</button></div><div class="card"><h2>작성글·사진</h2><p class="muted">글 전체 복사 버튼으로 네이버 블로그에 붙여넣고, 사진은 각각 JPG로 받으세요. ChatGPT의 공유 메뉴로 전달하거나 작성글을 복사하여 아래에서 가져오세요.</p><p id="archiveFeedback" role="status" class="muted"></p><div class="line"><button id="quickChat">블로그 프로젝트 열기</button><button id="pasteArticle">복사한 글 가져오기</button></div><p id="pendingTopic" class="muted"></p><div id="pastePanel" hidden><label>복사한 작성글<textarea id="pasteText" rows="7" placeholder="첫 줄 제목, 아래 본문을 붙여넣으세요."></textarea></label><button id="pasteApply" class="wide primary">작성글 가져오기</button></div><div id="shareInbox" class="mini" hidden><h2>공유로 받은 자료</h2><p class="muted">공유된 글과 사진을 이 기기에만 등록합니다. 사진은 원하는 원고를 선택한 후 추가하세요.</p><div id="incoming"></div></div><p id="shareFeedback" role="status" class="muted"></p><details><summary>ChatGPT에서 공유하는 방법</summary><p class="muted">ChatGPT에서 작성글 또는 이미지의 공유 메뉴를 열고 블로그 ON을 선택하세요. 대화 링크만 공유되는 경우에는 글 전체 복사 후 위의 가져오기 버튼을 사용하세요. 사진 공유가 지원되지 않는 앱에서는 이미지 파일을 내려받은 뒤 첨부할 수 있습니다. 공유 목록에 앱이 표시되는지는 휴대폰의 설치 방식에 따라 다릅니다.</p></details><div class="line"><input id="filter" placeholder="제목·관심사 검색"><button id="newDraft">+ 등록</button><select id="statusFilter" aria-label="보관함 상태"><option value="">전체 상태</option><option>완성본</option><option>검토 중</option></select></div><div id="records"></div></div><div class="card"><details><summary>보관함 관리 · 백업 및 복원</summary><p class="muted">원고와 사진은 현재 기기에만 저장됩니다. 브라우저 데이터 삭제 전 백업하세요.</p><div class="line"><button id="backup">전체 백업</button><label class="file">백업 불러오기<input id="restore" type="file" accept=".json,application/json" hidden></label></div></details></div></section>
 <section id="editor" hidden><div class="card"><div class="line"><h2>원고 및 최종 검수</h2><button id="close">닫기</button></div><p class="notice" id="editorStatus"></p><label>구분<select id="kind"><option>추가 작성</option><option>오전 6시 정기 작성</option></select></label><label>카테고리<select id="category"><option>생활정보·알뜰생활</option><option>복지정보·지원제도</option><option>오늘의 발견</option><option>K리그 한끗</option></select></label><label>제목<input id="title"></label><button id="checkTitle" class="wide">유사 제목 검사</button><div id="duplicates" class="mini" hidden></div><details><summary>원고와 사진 일괄 등록</summary><p class="muted">TXT 또는 MD 원고 1개와 이미지 3개를 함께 선택하세요. 파일 이름 순서로 대표·비교·체크리스트에 배정하고 미리보기에서 확인합니다. JSON 원고 묶음도 불러올 수 있습니다.</p><label class="file">원고 + 사진 3장 선택<input id="batchFiles" type="file" accept=".txt,.md,image/*" multiple hidden></label> <label class="file">JSON 원고 묶음<input id="importPackage" type="file" accept=".json,application/json" hidden></label><p id="batchStatus" class="muted" role="status"></p></details><label>전체 원고<textarea id="body" rows="15" placeholder="완성된 원고를 붙여넣으세요."></textarea></label><button id="copyBody" class="wide primary">작성글 전체 복사</button><label>검수 메모<textarea id="notes" rows="3"></textarea></label><h2>독립 사진 3장</h2><div class="images" id="images"></div><button id="swap12" class="wide">사진 1 ↔ 2 순서 교체</button><button id="swap23" class="wide">사진 2 ↔ 3 순서 교체</button><p class="muted">사진 아래의 버튼을 눌러 각각 JPG로 다운로드하세요.</p><h2 style="margin-top:18px">최종 확인</h2><div id="checks"></div><button id="saveDraft" class="wide">검토 중 저장</button><button id="finish" class="wide primary">검수 완료 · 완성본 저장</button><small>사진 3장과 최종 확인 항목을 모두 충족해야 완료됩니다. 네이버 자동 게시 기능은 없습니다.</small></div></section>
 </main><footer>개쓸모 블로그 ON · 독립 개인용 제작실 · 게시 일정 및 유입 통계 제외</footer>
 <script>
@@ -126,7 +126,7 @@ async function submit(){
  const job={id,topic,state:'접수 확인 중'}
  saveJob(job)
  const pr=await api('/pulls',token,'POST',{head:branch,base:'main',title:'BLOGON '+id,body:'블로그ON 공개 제작 요청 · 병합하지 마세요.'})
- saveJob({...job,state:'제작 대기 중',number:pr.number})
+ saveJob({...job,state:'접수 완료 · 결과 등록 대기',number:pr.number})
  info('접수 완료 #'+pr.number+' · 작성글·사진에서 확인하세요.')
  tab('archive')
  }catch(e){info(e.message+' · 접수 여부를 확인한 뒤 다시 시도하세요.')}
@@ -144,18 +144,30 @@ function render(){
  $('jobCard').hidden=!jobs().length
 }
 async function read(j,name){
+ if(!/^[a-f0-9-]{36}$/.test(j.id))throw Error('요청 번호 확인 필요')
  const path='blogon/'+j.id
- const r=await fetch(root+'/contents/'+path+'/'+name+'?ref='+encodeURIComponent(path),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store',redirect:'error'})
- if(r.status===404)return null
- if(!r.ok)throw Error('조회 오류 '+r.status+' · 잠시 뒤 다시 확인하세요')
- return r.text()
+ const urls=['https://raw.githubusercontent.com/79san2/gaesseulmo-blog-on/refs/heads/'+path+'/'+path+'/'+name+'?t='+Date.now(),root+'/contents/'+path+'/'+name+'?ref='+encodeURIComponent(path)+'&t='+Date.now()]
+ let missing=0
+ for(const url of urls){
+ const c=new AbortController(), timer=setTimeout(()=>c.abort(),18000)
+ try{
+ const r=await fetch(url,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store',credentials:'omit',signal:c.signal})
+ if(r.status===404){missing++;continue}
+ if(!r.ok)continue
+ const value=await r.text()
+ if(name.endsWith('.json')&&JSON.parse(value)?.id!==j.id)continue
+ return value
+ }catch{}finally{clearTimeout(timer)}
+ }
+ if(missing===2)return null
+ throw Error('결과 조회 지연 · 자동 재시도 예정')
 }
 async function receive(j){
  const d=JSON.parse(await read(j,'result.json'))
  if(!d){
  const err=JSON.parse(await read(j,'error.json'))
  if(err?.id===j.id){j.state='제작 실패 · '+String(err.error).slice(0,250);j.done=true}
- else if(j.number)j.state='제작 대기 중'
+ else if(j.number)j.state='접수 완료 · 결과 등록 대기'
  return
  }
  if(d.id!==j.id||typeof d.title!=='string'||!d.title.trim()||typeof d.body!=='string'||!d.body.trim()||!Array.isArray(d.images)||d.images.length!==3)throw Error('결과 형식 확인 필요')
@@ -164,7 +176,8 @@ async function receive(j){
  let src=d.images[i]
  if(src===(i+1)+'.txt')src=await read(j,src)
  if(typeof src!=='string'||!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(src)||src.length>30000000)throw Error('사진 형식 확인 필요')
- images.push(await jpeg(await (await fetch(src)).blob()))
+ const bytes=Uint8Array.from(atob(src.split(',')[1]),ch=>ch.charCodeAt(0))
+ images.push(await jpeg(new Blob([bytes],{type:src.slice(5,src.indexOf(';'))})))
  }
  if(new Set(images).size!==3)throw Error('중복 사진 확인 필요')
  if(!(await db('getAll')).some(x=>x.id===j.id))await db('put',{...fresh(),id:j.id,topic:j.topic,title:d.title,body:d.body,notes:String(d.notes||''),images})
@@ -174,11 +187,13 @@ let busy=false
 async function check(){
  if(busy||document.hidden)return
  busy=true
+ $('refreshJobs').disabled=true
+ $('syncInfo').textContent='원고와 사진 확인 중…'
  try{for(const j of jobs().filter(x=>!x.done)){
  try{await receive(j)}catch(e){j.state=e.message}
  if(jobs().some(x=>x.id===j.id))saveJob(j)
- }}finally{busy=false;render()}
+ }}finally{busy=false;render();$('refreshJobs').disabled=false;$('syncInfo').textContent='마지막 조회 '+new Date().toLocaleTimeString('ko-KR')}
 }
-$('refreshJobs').onclick=check;render();check();setInterval(check,240000);document.addEventListener('visibilitychange',check)
+$('refreshJobs').onclick=check;render();check();setInterval(check,60000);window.addEventListener("online",check);window.addEventListener("pageshow",check);document.addEventListener('visibilitychange',check)
 })()
 </script></body></html>
