@@ -17,7 +17,7 @@
 </style>
 <div class="card" id="updates"><div class="line"><strong>오전 6시 정기 원고</strong></div><p id="dailyInfo" class="muted" role="status">보관함 확인 중…</p><button class="wide primary" id="todayPost">새 글 확인 · 오늘 원고 받기</button><button id="notifyOn">휴대폰 알림 켜기</button><p class="muted" id="notifyInfo">앱을 열어 두거나 다시 열 때 새 글을 받으면 알려드려요.</p></div>
 <button hidden id="arrival" role="status"></button>
-<dialog id="viewer"><div class="line"><strong id="photoName"></strong><button id="zoom">2배 확대</button><button id="dismiss">닫기</button></div><div id="pan"><img id="large" alt=""></div><div class="line"><button id="prevPhoto">‹ 이전</button><button id="getPhoto">JPG 받기</button><button id="nextPhoto">다음 ›</button></div></dialog><div class="card" hidden id="jobCard"><h2>제작 현황</h2><p class="muted">이 기기에서 앱을 열면 확인합니다. 앱을 열어 두면 1분마다 결과를 확인합니다.</p><p id="syncInfo" aria-live="polite"></p><div id="jobList"></div><button id="refreshJobs">지금 결과 확인</button></div><div class="card"><h2>작성글·사진</h2><p class="muted">글 전체 복사 버튼으로 네이버 블로그에 붙여넣고, 사진은 각각 JPG로 받으세요.</p><p id="archiveFeedback" role="status" class="muted"></p><div id="shareInbox" class="mini" hidden><h2>공유로 받은 자료</h2><p class="muted">공유된 글과 사진을 이 기기에만 등록합니다. 사진은 원하는 원고를 선택한 후 추가하세요.</p><div id="incoming"></div></div><p id="shareFeedback" role="status" class="muted"></p><div class="line"><input id="filter" placeholder="제목·관심사 검색"><button id="newDraft">+ 등록</button><select id="statusFilter" aria-label="보관함 상태"><option value="">전체 상태</option><option>완성본</option><option>검토 중</option></select></div><div id="records"></div></div><div class="card"><details><summary>보관함 관리 · 백업 및 복원</summary><button id="pasteArticle">복사한 글 가져오기</button><div id="pastePanel" hidden><label>복사한 작성글<textarea id="pasteText" rows="7" placeholder="첫 줄 제목, 아래 본문을 붙여넣으세요."></textarea></label><button id="pasteApply" class="wide primary">작성글 가져오기</button></div><p class="muted">원고와 사진은 현재 기기에만 저장됩니다. 브라우저 데이터 삭제 전 백업하세요.</p><div class="line"><button id="backup">전체 백업</button><label class="file">백업 불러오기<input id="restore" type="file" accept=".json,application/json" hidden></label></div></details></div></section>
+<dialog id="viewer"><div class="line"><strong id="photoName"></strong><button id="zoom">2배 확대</button><button id="dismiss">닫기</button></div><div id="pan"><img id="large" alt=""></div><div class="line"><button id="prevPhoto">‹ 이전</button><button id="getPhoto">JPG 받기</button><button id="nextPhoto">다음 ›</button></div></dialog><div class="card" hidden id="jobCard"><h2>제작 현황</h2><p class="muted">앱을 열거나 복귀하면 바로 확인하고, 화면을 보는 동안 1분마다 갱신합니다.</p><p id="syncInfo" aria-live="polite"></p><div id="jobList"></div><button id="refreshJobs">지금 결과 확인</button></div><div class="card"><h2>작성글·사진</h2><p class="muted">글 전체 복사 버튼으로 네이버 블로그에 붙여넣고, 사진은 각각 JPG로 받으세요.</p><p id="archiveFeedback" role="status" class="muted"></p><div id="shareInbox" class="mini" hidden><h2>공유로 받은 자료</h2><p class="muted">공유된 글과 사진을 이 기기에만 등록합니다. 사진은 원하는 원고를 선택한 후 추가하세요.</p><div id="incoming"></div></div><p id="shareFeedback" role="status" class="muted"></p><div class="line"><input id="filter" placeholder="제목·관심사 검색"><button id="newDraft">+ 등록</button><select id="statusFilter" aria-label="보관함 상태"><option value="">전체 상태</option><option>완성본</option><option>검토 중</option></select></div><div id="records"></div></div><div class="card"><details><summary>보관함 관리 · 백업 및 복원</summary><button id="pasteArticle">복사한 글 가져오기</button><div id="pastePanel" hidden><label>복사한 작성글<textarea id="pasteText" rows="7" placeholder="첫 줄 제목, 아래 본문을 붙여넣으세요."></textarea></label><button id="pasteApply" class="wide primary">작성글 가져오기</button></div><p class="muted">원고와 사진은 현재 기기에만 저장됩니다. 브라우저 데이터 삭제 전 백업하세요.</p><div class="line"><button id="backup">전체 백업</button><label class="file">백업 불러오기<input id="restore" type="file" accept=".json,application/json" hidden></label></div></details></div></section>
 <section id="editor" hidden><div class="card"><div class="line"><h2>원고 및 최종 검수</h2><button id="close">닫기</button></div><p class="notice" id="editorStatus"></p><label>구분<select id="kind"><option>추가 작성</option><option>보완 작성</option><option>오전 6시 정기 작성</option></select></label><label>카테고리<select id="category"><option>생활정보·알뜰생활</option><option>복지정보·지원제도</option><option>오늘의 발견</option><option>K리그 한끗</option><option>축구</option><option>스포츠</option><option>영화·문화</option><option>여행</option><option>주식·배당</option></select></label><label>제목<input id="title"></label><button id="checkTitle" class="wide">유사 제목 검사</button><div id="duplicates" class="mini" hidden></div><details><summary>원고와 사진 일괄 등록</summary><p class="muted">TXT 또는 MD 원고 1개와 이미지 3개를 함께 선택하세요. 파일 이름 순서로 대표·비교·체크리스트에 배정하고 미리보기에서 확인합니다. JSON 원고 묶음도 불러올 수 있습니다.</p><label class="file">원고 + 사진 3장 선택<input id="batchFiles" type="file" accept=".txt,.md,image/*" multiple hidden></label> <label class="file">JSON 원고 묶음<input id="importPackage" type="file" accept=".json,application/json" hidden></label><p id="batchStatus" class="muted" role="status"></p></details><label>전체 원고<textarea id="body" rows="15" placeholder="완성된 원고를 붙여넣으세요."></textarea></label><button id="copyBody" class="wide primary">작성글 전체 복사</button><label>검수 메모<textarea id="notes" rows="3"></textarea></label><h2>독립 사진 3장</h2><div class="images" id="images"></div><button id="swap12" class="wide">사진 1 ↔ 2 순서 교체</button><button id="swap23" class="wide">사진 2 ↔ 3 순서 교체</button><p class="muted">사진 아래의 버튼을 눌러 각각 JPG로 다운로드하세요.</p><h2 style="margin-top:18px">최종 확인</h2><label id="ownRow" hidden><input type="checkbox" id="ownPhotos"> 여행 · 직접 촬영한 사진만 사용</label><div id="auditHere"></div><div id="checks"></div><button id="saveDraft" class="wide">검토 중 저장</button><button id="finish" class="wide primary">검수 완료 · 완성본 저장</button><small>사진 3장(직접 촬영 여행기는 1장 이상)과 최종 확인 항목을 모두 충족해야 완료됩니다. 네이버 자동 게시 기능은 없습니다.</small></div></section>
 </main><footer>개쓸모 블로그 ON · 독립 개인용 제작실 · 게시 일정 및 유입 통계 제외</footer>
 <style>
@@ -337,7 +337,7 @@ async function enqueue(topic,detail,token,parentId=null){
  await api('/contents/'+branch+'/request.json',token,'PUT',{message:'BlogON request '+id,branch,content})
  const job={id,topic,parentId,state:'접수 확인 중'}
  const pr=await api('/pulls',token,'POST',{head:branch,base:'main',title:'BLOGON '+id,body:'블로그ON 공개 제작 요청 · 병합하지 마세요.'})
- saveJob({...job,state:'접수 완료 · 결과 등록 대기',number:pr.number})
+ saveJob({...job,state:'접수 완료 · 제작 시작 미확인',number:pr.number})
  render();return pr
 }
 async function submit(){
@@ -359,9 +359,14 @@ function render(){
  const node=$('jobList');node.replaceChildren()
  for(const j of jobs()){
  const row=document.createElement('p')
- row.textContent=j.topic+' · '+j.state+' '
+ const label=document.createElement('strong');label.textContent=j.topic;row.append(label)
+ const state=document.createElement('div');state.textContent=j.state;state.style.margin='8px 0';row.append(state)
+ if(j.number&&!j.state.startsWith('제작 실패')){
+ const bar=document.createElement('progress');bar.max=j.parentId?3:7;bar.value=j.done?bar.max:1+(j.step||0);bar.style.cssText='display:block;width:100%;accent-color:#08786c;margin-bottom:10px';bar.setAttribute('aria-label',j.state);row.append(bar)
+ if(!j.done&&j.at){const time=document.createElement('small');time.textContent='진행 기록 '+new Date(j.at).toLocaleString('ko-KR');row.append(time,document.createElement('br'))}
+ }
  if(Number.isInteger(j.number)){
- const a=document.createElement('a');a.href='https://github.com/79san2/gaesseulmo-blog-on/pull/'+j.number;a.textContent='#'+j.number;a.target='_blank';a.rel='noopener';row.append(a)}
+ const a=document.createElement('a');a.href='https://github.com/79san2/gaesseulmo-blog-on/pull/'+j.number;a.style.marginRight='16px';a.textContent='#'+j.number;a.target='_blank';a.rel='noopener';row.append(a)}
  const b=document.createElement('button');b.textContent='목록에서 제거';b.onclick=()=>{if(confirm('이 기기에서 결과 확인을 중단할까요? 공개 자료는 유지됩니다.')){localStorage.setItem(key,JSON.stringify(jobs().filter(x=>x.id!==j.id)));render()}};row.append(b);node.append(row)}
  $('jobCard').hidden=!jobs().length
 }
@@ -389,7 +394,12 @@ async function receive(j){
  if(!d){
  const err=JSON.parse(await read(j,'error.json'))
  if(err?.id===j.id){j.state='제작 실패 · '+String(err.error).slice(0,250);j.done=true}
- else if(j.number)j.state='접수 완료 · 결과 등록 대기'
+ else if(j.number){
+ const p=JSON.parse(await read(j,'progress.json'))
+ if(p?.id===j.id&&Number.isInteger(p.step)&&p.step>=(j.step||1)&&p.step<=(j.parentId?1:5)){j.step=p.step;j.at=p.at}
+ j.state=['접수 완료 · 제작 시작 미확인',j.parentId?'원고 보완 중':'제작 시작 · 자료 확인 및 원고 작성','원고 준비 완료 · 사진 준비 중','사진 1/3장 준비 완료','사진 2/3장 준비 완료','사진 3/3장 준비 완료 · 결과 등록 중'][j.step||0]
+ if(j.at&&Date.now()-Date.parse(j.at)>900000)j.state+=' · 15분 이상 새 기록 없음'
+ }
  return
  }
  if(d.id!==j.id||typeof d.title!=='string'||!d.title.trim()||typeof d.body!=='string'||!d.body.trim()||(!j.parentId&&(!Array.isArray(d.images)||d.images.length!==3)))throw Error('결과 형식 확인 필요')
@@ -403,6 +413,7 @@ async function receive(j){
  }
  const images=[]
  for(let i=0;i<3;i++){
+ if(j.number&&jobs().some(x=>x.id===j.id)){j.step=5;j.state='제작 완료 · 사진 '+(i+1)+'/3장 받는 중';saveJob(j);render()}
  let src=d.images[i]
  if(src===(i+1)+'.txt')src=await read(j,src)
  if(typeof src!=='string'||!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(src)||src.length>30000000)throw Error('사진 형식 확인 필요')
